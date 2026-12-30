@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#9fd8ff;font-family:Fredoka,sans-serif}
+#stage{position:absolute;inset:0;transform-origin:50% 50%}
+.bg{position:absolute;inset:0;background:url(a/ceu-hd.jpg) center 520px/1180px auto no-repeat,#81c6ff}
+.grass{position:absolute;left:0;right:0;top:1330px;bottom:0;background:linear-gradient(180deg,#6cb84f00 0px,#6cb84f 75px,#58a443 300px,#3f8a35 100%)}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,#e6f6ffcc 0%,#e6f6ff55 25%,#fff0 45%,#1d4e8920 100%)}
+.ch{position:absolute;width:471px;height:707px;transform-origin:50% 94%}
+.ch img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.ch img.on{visibility:visible}
+.dust{position:absolute;width:22px;height:22px;border-radius:4px;opacity:0}
+.pg{position:absolute;border-radius:8px;border:3px solid #fff;box-shadow:0 18px 36px #0005}
+#book{position:absolute;left:540px;top:0;width:0;height:0}
+#book .pg{width:380px;left:-190px;top:0}
+#slide{position:absolute;left:540px;top:280px;width:0;height:0}
+#slide .pg{width:440px;left:-220px;top:0;opacity:0}
+.badges{position:absolute;top:300px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+.b{background:#fff;border-radius:18px;padding:12px 20px;font-size:34px;font-weight:600;color:#1f2d3a;box-shadow:0 6px 0 #1d4e8930;display:flex;align-items:center;gap:10px;transform:scale(0)}
+.b img{width:46px;height:46px}
+.title{position:absolute;top:250px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.row{display:flex;gap:7px}
+.t{width:80px;height:80px;position:relative;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:53px;color:#fff;-webkit-text-stroke:5px #3a2a12;paint-order:stroke fill;background:linear-gradient(180deg,#8a5a34,#6f4526);box-shadow:inset 0 -7px 0 #00000035,0 7px 0 #3a2a12;border:4px solid #3a2a12;overflow:hidden;transform:scale(0)}
+.t::before{content:'';position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,#6fd34f,#43a637);border-bottom:4px solid #2f7d28}
+.t span{position:relative;z-index:1;margin-top:12%}
+.g .t{background:linear-gradient(180deg,#ffd24a,#f2b632);border-color:#7a5208;box-shadow:inset 0 -7px 0 #c98d1270,0 7px 0 #7a5208}
+.s .t{background:linear-gradient(180deg,#a9b3bd,#7d8894);border-color:#3b434c;box-shadow:inset 0 -7px 0 #0003,0 7px 0 #3b434c}
+.g .t::before,.s .t::before{display:none}.g .t span,.s .t span{margin-top:0}
+#cta{position:absolute;left:150px;right:150px;top:1250px;background:#f2b632;border-bottom:10px solid #c98d12;border-radius:26px;text-align:center;font-size:48px;font-weight:700;color:#3b2a05;padding:20px 10px 14px;transform:scale(0);z-index:20}
+#cap{position:absolute;left:50px;right:50px;top:1410px;display:flex;justify-content:center;z-index:30}
+#cap div{background:#ffffffee;border-radius:24px;padding:16px 26px;font-size:54px;font-weight:700;color:#1d4e89;line-height:1.15;text-align:center;box-shadow:0 8px 0 #1d4e8930;max-width:980px}
+#cap b{color:#e0561f}
+.logo{position:absolute;top:190px;left:0;right:0;text-align:center;font-family:Silkscreen;font-size:30px;color:#b9772f;letter-spacing:2px;text-shadow:0 3px 0 #fff}
+</style></head><body>
+<div id="stage">
+  <div class="bg"></div><div class="grass"></div><div class="ov"></div>
+  <div class="logo" id="logo">MISSÃO BLOCOS</div>
+  <div id="book"><img class="pg" id="bp2" src="a/pg-07.png"><img class="pg" id="bp3" src="a/pg-27.png"><img class="pg" id="bp1" src="a/pg-01.png"></div>
+  <div id="slide"><img class="pg" src="a/pg-07.png"><img class="pg" src="a/pg-37.png"><img class="pg" src="a/pg-14.png"></div>
+  <div class="badges" id="badges"><div class="b"><img src="/home/user/missao-blocos/site/ic/comum-02-estrela-dos-niveis.webp">6 a 10 anos</div><div class="b"><img src="/home/user/missao-blocos/site/ic/quiz-22-5-a-10-minutos-ritmo.webp">15 min/dia</div><div class="b"><img src="/home/user/missao-blocos/site/ic/pagina-17-imprima-quantas-vezes.webp">Para imprimir</div></div>
+  <div class="title" id="title"></div>
+  <div class="ch" id="theo"></div><div class="ch" id="lia"></div>
+  <div id="dust"></div>
+  <div id="cta">FAÇA O QUIZ GRÁTIS →</div>
+</div>
+<div id="cap"><div id="capt" style="visibility:hidden"></div></div>
+<script>
+const FPS=30, DUR=18.6;
+const LINES = window.LINES || [
+  {who:'lia', a:1.6,  b:3.8,  t:'Seu filho trava na matemática?'},
+  {who:'lia', a:4.2,  b:7.6,  t:'A gente transformou as 4 operações numa aventura de blocos!'},
+  {who:'lia', a:8.0,  b:11.8, t:'Somar é empilhar, dividir é repartir… e cada mundo tem um chefão!'},
+  {who:'lia', a:12.2, b:14.6, t:'É só imprimir e brincar, 15 minutos por dia.'},
+  {who:'lia', a:15.0, b:17.6, t:'Faz o quiz e descobre por onde seu filho começa!'}];
+const AMP = window.AMP || null;   // {lia:[...por frame], theo:[...]} quando houver áudio
+const F = {theo:{stand:'theo-boca-fechada',meio:'theo-boca-meio',aberta:'theo-boca-aberta',o:'theo-boca-o',blink:'theo-olhos-fechados',crouch:'theo-agachado',air:'theo-no-ar',land:'theo-aterrissando'},
+           lia:{stand:'lia-boca-fechada',meio:'lia-boca-meio',aberta:'lia-boca-aberta',o:'lia-boca-o',blink:'lia-olhos-fechados',crouch:'lia-agachada',air:'lia-no-ar',land:'lia-aterrissando'}};
+const POS = {theo:200, lia:880}, GROUND=1330, K=0.46;
+for (const c in F){ const el=document.getElementById(c); for (const k in F[c]){ const im=new Image(); im.src='f/'+F[c][k]+'.png'; im.dataset.k=k; el.appendChild(im);} }
+const T=[['APRENDA','s'],['MATEMÁTICA','g'],['BRINCANDO','']];
+document.getElementById('title').innerHTML=T.map(([w,c])=>`<div class="row ${c}">${[...w].map(ch=>`<div class="t"><span>${ch}</span></div>`).join('')}</div>`).join('');
+// dust particles
+const DUSTS=[]; const dc=['#8a5a34','#6fd34f','#a9b3bd','#c98d12'];
+for (let i=0;i<40;i++){ const d=document.createElement('div'); d.className='dust'; d.style.background=dc[i%4]; document.getElementById('dust').appendChild(d); DUSTS.push(d); }
+const LAND=[]; // {t,x}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,p)=>a+(b-a)*p;
+const easeOut=p=>1-Math.pow(1-p,3), easeIn=p=>p*p*p;
+const back=p=>{const s=1.70158;p=p-1;return p*p*((s+1)*p+s)+1;};
+function hash(n){ n=Math.sin(n*127.1)*43758.5453; return n-Math.floor(n); }
+
+// sequência de pulos: [início, tipo('in'|'up'), deX]
+const JUMPS = {theo:[[0.3,'in',-420],[12.2,'up'],[15.2,'up']], lia:[[0.55,'in',1500],[17.9,'up']]};
+function jumpState(c,t){
+  for (const j of JUMPS[c]){
+    const t0=j[0];
+    if (j[1]==='in'){
+      if (t<t0) return {hide:true};
+      const dAir=0.62, dLand=0.2;
+      if (t<t0+dAir){ const p=(t-t0)/dAir; return {k:'air', x:lerp(j[2],POS[c],p), y:-Math.sin(Math.PI*p)*420 + (1-p)*-200*(1-p), sx:1,sy:1}; }
+      if (t<t0+dAir+dLand){ const p=(t-t0-dAir)/dLand; return {k:'land', x:POS[c], y:0, sx:1+0.06*(1-p), sy:1-0.08*(1-p), land:t0+dAir}; }
+    } else {
+      const dC=0.16,dAir=0.5,dLand=0.18;
+      if (t>=t0 && t<t0+dC) return {k:'crouch',x:POS[c],y:0,sx:1,sy:1};
+      if (t>=t0+dC && t<t0+dC+dAir){ const p=(t-t0-dC)/dAir; return {k:'air',x:POS[c],y:-Math.sin(Math.PI*p)*300,sx:1,sy:1}; }
+      if (t>=t0+dC+dAir && t<t0+dC+dAir+dLand){ const p=(t-t0-dC-dAir)/dLand; return {k:'land',x:POS[c],y:0,sx:1+0.05*(1-p),sy:1-0.07*(1-p),land:t0+dC+dAir}; }
+    }
+  }
+  return null;
+}
+function amp(c,t){
+  if (AMP && AMP[c]) return AMP[c][Math.floor(t*FPS)]||0;
+  const L=LINES.find(l=>l.who===c && t>=l.a && t<=l.b); if(!L) return 0;
+  const q=Math.floor((t-L.a)*12)/12;                 // boca a 12 quadros/s
+  const s=Math.abs(Math.sin(Math.PI*5.2*q)); const pause=hash(Math.floor(q*2.2)+L.a)<0.12?0.1:1;
+  return clamp(Math.pow(s,0.6)*(0.55+0.45*hash(Math.floor(q*12)))*pause,0,1);
+}
+function mouth(c,t){
+  const a=amp(c,t), q=Math.floor(t*12);
+  if (a<0.14) return null;
+  if (a>0.3 && hash(q*3.7)<0.16) return 'o';
+  return a<0.5?'meio':'aberta';
+}
+function charRender(c,t){
+  const el=document.getElementById(c);
+  let s=jumpState(c,t), k='stand', x=POS[c], y=0, sx=1, sy=1, rot=0;
+  if (s && s.hide){ el.style.visibility='hidden'; return; } el.style.visibility='visible';
+  if (s){ k=s.k; x=s.x; y=s.y; sx=s.sx; sy=s.sy; }
+  else {
+    const m=mouth(c,t); const a=amp(c,t);
+    if (m) { k=m; rot=Math.sin(t*7)*1.6; y=-a*10; }
+    else if ((t%3.3)<0.13 && t>2) k='blink';
+    sy=1+0.012*Math.sin(t*3+ (c==='lia'?1:0)); sx=2-sy;
+  }
+  el.querySelectorAll('img').forEach(im=>im.classList.toggle('on', im.dataset.k===k));
+  el.style.left=(x-471/2)+'px'; el.style.top=(GROUND-1445*K)+'px';
+  el.style.transform=`translateY(${y}px) rotate(${rot}deg) scale(${sx},${sy})`;
+}
+function landings(){ const out=[]; for (const c in JUMPS){ for(let tt=0;tt<DUR;tt+=1/FPS){ const s=jumpState(c,tt); if(s&&s.land&&!out.find(o=>Math.abs(o.t-s.land)<0.05&&o.c===c)) out.push({t:s.land,c}); } } return out; }
+const LANDS=landings();
+function dustRender(t){
+  let i=0;
+  for (const L of LANDS){ const p=(t-L.t)/0.55; if(p<0||p>1) continue;
+    for (let n=0;n<10&&i<DUSTS.length;n++,i++){ const d=DUSTS[i], ang=Math.PI*(0.05+0.9*n/9), r=40+170*easeOut(p)*(0.7+0.3*hash(n));
+      d.style.opacity=(1-p).toFixed(2); d.style.left=(POS[L.c]-11+Math.cos(ang)*r*(n%2?1:-1))+'px'; d.style.top=(GROUND-11-Math.sin(ang)*r*0.35-p*20)+'px'; d.style.transform=`rotate(${p*200+n*30}deg) scale(${1-p*0.5})`; } }
+  for (;i<DUSTS.length;i++) DUSTS[i].style.opacity=0;
+}
+function bookRender(t){
+  const bk=document.getElementById('book'), p1=document.getElementById('bp1'), p2=document.getElementById('bp2'), p3=document.getElementById('bp3');
+  let y=-900, sc=1, op=1;
+  if (t>=4.2){ const p=clamp((t-4.2)/0.55,0,1); y=lerp(-900,470,easeIn(p)); if(t>4.75){ const b=clamp((t-4.75)/0.35,0,1); y=470-Math.sin(Math.PI*b)*40*(1-b); } }
+  if (t>=7.8 && t<12.1){ const p=clamp((t-7.8)/0.3,0,1); sc=1-0.3*p; op=1-p; if(t>11.8){const q=clamp((t-11.8)/0.3,0,1); sc=0.7+0.3*back(q); op=q;} }
+  if (t>=14.9){ const p=clamp((t-14.9)/0.5,0,1); sc=lerp(1,0.78,easeOut(p)); y=lerp(470,600,easeOut(p)); }
+  bk.style.transform=`translateY(${y}px) scale(${sc})`; bk.style.opacity=op;
+  const f=clamp((t-5.0)/0.45,0,1), e=back(f);
+  p2.style.transform=`translate(${-150*e}px,${40*e}px) rotate(${-12*e}deg)`; p3.style.transform=`translate(${150*e}px,${40*e}px) rotate(${10*e}deg)`;
+  p1.style.transform=`rotate(${-2*e}deg)`;
+}
+function slideRender(t){
+  const im=document.querySelectorAll('#slide .pg'); const st=[8.0,9.3,10.6], en=12.0;
+  im.forEach((el,i)=>{ const a=st[i], b=i<2?st[i+1]:en; let op=0,x=0,r=0;
+    if(t>=a-0.05&&t<b+0.25){ const pin=clamp((t-a)/0.3,0,1), pout=clamp((t-b)/0.25,0,1); op=Math.min(pin,1-pout); x=lerp(300,0,easeOut(pin))+lerp(0,-300,pout); r=lerp(8,-2,pin); }
+    el.style.opacity=op; el.style.transform=`translateX(${x}px) rotate(${r}deg)`; });
+}
+function uiRender(t){
+  document.querySelectorAll('.b').forEach((b,i)=>{ const a=12.4+i*0.25; let s=back(clamp((t-a)/0.35,0,1)); if(t>14.8) s*=1-clamp((t-14.8)/0.2,0,1); b.style.transform=`scale(${s})`; });
+  document.querySelectorAll('.t').forEach((el,i)=>{ const s=back(clamp((t-15.0-i*0.04)/0.3,0,1)); el.style.transform=`scale(${s})`; });
+  document.getElementById('logo').style.opacity = t>14.9?0:1;
+  const c=document.getElementById('cta'); const s=back(clamp((t-15.6)/0.4,0,1)); const pulse=t>16.2?1+0.04*Math.sin((t-16.2)*7):1; c.style.transform=`scale(${s*pulse})`;
+  // câmera
+  let z=1, ox=50, oy=50; if(t>1.5&&t<4.0){ const p=Math.min(clamp((t-1.5)/0.5,0,1),1-clamp((t-3.7)/0.3,0,1)); z=1+0.12*easeOut(p); ox=80; oy=55; }
+  const st=document.getElementById('stage'); st.style.transformOrigin=`${ox}% ${oy}%`; st.style.transform=`scale(${z})`;
+}
+function capRender(t){
+  const el=document.getElementById('capt'); const L=LINES.find(l=>t>=l.a-0.1&&t<=l.b+0.35);
+  if(!L){ el.style.visibility='hidden'; return; } el.style.visibility='visible';
+  const w=L.t.split(' '); const p=clamp((t-L.a)/(L.b-L.a),0,1); const n=Math.ceil(p*w.length);
+  el.innerHTML=w.map((x,i)=>i<n&&i>=n-1&&t<=L.b?`<b>${x}</b>`:x).join(' ');
+}
+window.renderAt=function(t){ charRender('theo',t); charRender('lia',t); dustRender(t); bookRender(t); slideRender(t); uiRender(t); capRender(t); };
+window.DUR=DUR; window.FPS=FPS;
+renderAt(0);
+</script></body></html>

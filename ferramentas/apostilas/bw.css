@@ -1,0 +1,10 @@
+/* versão econômica P&B */
+.page { background: #fff !important; }
+.p-capa, .p-cert, .cert { background: #fff !important; }
+.em { filter: grayscale(1); display: inline-block; }
+.band, .vogais span, .famr .tile, .duplas span, .leg span, .mk, .capa-m, .capa-abc span, table.rec th, table.plano th { background: #fff !important; color: #24323f !important; border: .6mm solid #24323f !important; text-shadow: none !important; box-shadow: none !important; }
+.bw { background: #fff !important; border: .4mm solid #24323f; color: #24323f; }
+.stars { color: #24323f !important; }
+.capa-t { color: #fff !important; -webkit-text-stroke: .5mm #24323f; text-shadow: none !important; }
+.cert-t { color: #fff !important; -webkit-text-stroke: .4mm #24323f; }
+.pnum::after { content: " · versão econômica P&B"; }

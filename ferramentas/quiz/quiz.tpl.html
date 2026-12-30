@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missão Blocos · Quiz</title>
+<meta name="description" content="Descubra em 1 minuto como fazer seu filho gostar de matemática.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+
+<!-- ===== CONFIGURAÇÃO =====
+  1) Troque SALES_URL pelo link da sua página de vendas.
+  2) Cole o código do Pixel do Meta aqui embaixo (o quiz já dispara os eventos).
+-->
+<script>
+  const SALES_URL = '/oferta/';
+</script>
+<!-- [COLE AQUI O CÓDIGO DO PIXEL DO META] -->
+
+<style>
+:root{
+  --sky1:#cfeeff; --sky2:#fff6e5; --ink:#1f2d3a; --mut:#5d6b78;
+  --blue:#1d4e89; --green:#3fa34d; --green-d:#2c7a37; --gold:#f2b632; --gold-d:#c98d12;
+  --card:#ffffff; --line:#e3e9ef; --sel:#e9f6ea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--sky2)}
+html,body{min-height:100%}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2) 70%);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.logo{font-family:Silkscreen,monospace;font-size:15px;color:#b9772f;letter-spacing:1px;text-shadow:0 2px 0 #f6d9a6}
+.back{border:0;background:none;font:inherit;color:var(--mut);font-size:15px;cursor:pointer;padding:6px 2px;visibility:hidden}
+.back.on{visibility:visible}
+.prog{display:flex;gap:4px;margin-bottom:18px}
+.prog i{flex:1;height:10px;border-radius:3px;background:#ffffffb0;border:1px solid #d6e2ec}
+.prog i.on{background:var(--gold);border-color:var(--gold-d)}
+.screen{display:none;flex-direction:column;flex:1;animation:in .35s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:28px;line-height:1.15;color:var(--blue);font-weight:700}
+h2{font-size:23px;line-height:1.2;color:var(--blue);font-weight:600;margin-bottom:6px}
+.sub{font-size:17px;color:var(--mut);line-height:1.4}
+.hero{display:flex;justify-content:center;gap:4px;margin:18px 0 10px}
+.hero img{height:170px;width:auto}
+.q-head{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.q-head img{height:88px;width:auto;flex-shrink:0}
+.q-head .bub{background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 14px;flex:1}
+.q-n{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:2px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:14px 14px;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.opt:active{transform:translateY(2px)}
+.opt .em{font-size:24px;width:30px;text-align:center;flex-shrink:0}
+.opt.sel{border-color:var(--green);background:var(--sel)}
+.btn{display:block;width:100%;font:inherit;font-weight:600;font-size:19px;color:#fff;background:var(--green);border:0;border-bottom:5px solid var(--green-d);border-radius:14px;padding:16px;cursor:pointer;text-align:center;text-decoration:none;margin-top:16px}
+.btn:active{transform:translateY(2px);border-bottom-width:3px}
+.btn.gold{background:var(--gold);border-bottom-color:var(--gold-d);color:#3b2a05}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.mini{font-size:14px;color:var(--mut);text-align:center;margin-top:10px}
+.link{background:none;border:0;font:inherit;color:var(--mut);text-decoration:underline;font-size:15px;margin-top:12px;cursor:pointer}
+input.name{font:inherit;font-size:20px;width:100%;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;outline:none}
+input.name:focus{border-color:var(--green)}
+.fb{display:none;margin-top:14px;background:#fffbea;border:2px dashed var(--gold);border-radius:14px;padding:12px 14px;gap:10px;align-items:flex-start;animation:in .3s ease}
+.fb.on{display:flex}
+.fb img{height:60px;width:auto;flex-shrink:0}
+.fb p{font-size:16px;line-height:1.4}
+.load{align-items:center;text-align:center;justify-content:center}
+.load img{height:150px;margin:10px 0}
+.steps{list-style:none;text-align:left;margin:16px auto 0;display:flex;flex-direction:column;gap:10px;font-size:17px}
+.steps li{opacity:.35;transition:opacity .3s}
+.steps li.on{opacity:1}
+.res-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+.world{display:flex;gap:12px;align-items:center}
+.world img{width:92px;height:auto;flex-shrink:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px;margin-bottom:4px;letter-spacing:.5px}
+.world b{font-size:19px;color:var(--blue);display:block;line-height:1.2}
+.world p{font-size:15px;color:var(--mut);margin-top:4px;line-height:1.35}
+.why{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.why li{display:flex;gap:10px;font-size:16px;line-height:1.4}
+.why li span{flex-shrink:0}
+.res-card h3{font-size:18px;color:var(--blue);margin-bottom:6px}
+.prod{display:flex;gap:14px;align-items:center}
+.prod img{width:110px;height:auto;border-radius:6px;box-shadow:0 4px 12px #0002;flex-shrink:0}
+.prod ul{list-style:none;font-size:15px;line-height:1.55}
+.price{font-size:15px;color:var(--mut);margin-top:6px}
+.price b{font-size:26px;color:var(--green-d)}
+.trust{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.spo-card .tag{background:var(--gold);color:#3b2a05}
+.mut-s{font-size:14px;color:var(--mut);margin-bottom:10px}
+.spoiler{position:relative;height:360px;overflow:hidden;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 16px #0002}
+.spoiler img{width:100%;height:auto;display:block}
+.spoiler .fade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,#ffffff00 0%,#ffffffcc 45%,#fff 80%);backdrop-filter:blur(1.5px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px}
+.spoiler .lock{font-size:15px;font-weight:600;color:var(--blue);background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px}
+.inc{list-style:none;font-size:15px;line-height:1.6;margin-top:12px}
+img.ic{display:inline-block!important;width:1.35em!important;height:1.35em!important;vertical-align:-.32em;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.opt .em{width:44px}.opt .em img.ic{width:42px!important;height:42px!important;vertical-align:middle}
+.why li span img.ic{width:28px!important;height:28px!important}
+.steps img.ic{width:26px!important;height:26px!important;margin-right:6px!important}
+.tag img.ic{width:1.5em!important;height:1.5em!important;vertical-align:-.45em}
+.foot{font-size:12px;color:#8795a3;text-align:center;margin-top:auto;padding-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="back" id="back" aria-label="Voltar">← Voltar</button><div class="logo">MISSÃO BLOCOS</div><span style="width:60px"></span></div>
+  <div class="prog" id="prog" hidden></div>
+  <main id="app"></main>
+  <div class="foot">Missão Blocos · Este quiz não guarda nem envia suas respostas.</div>
+</div>
+
+<script>
+const IMG = __IMGS__;
+
+/* ===== PERGUNTAS =====
+   Cada opção pode ter: t (texto), e (emoji), f (resposta da Lia), w (mundo sugerido) */
+const Q = [
+  { id:'idade', q:'Quantos anos {N} tem?', o:[
+    {e:'quiz-01-5-anos-ou-menos', t:'5 anos ou menos', f:'A Missão Blocos é feita para 6 a 10 anos. Se {N} já conhece os números, dá para começar pelo Mundo 1 com você por perto.'},
+    {e:'quiz-02-6-ou-7-anos', t:'6 ou 7 anos', f:'Ótima idade para começar! É agora que soma e subtração viram a base de tudo.'},
+    {e:'quiz-03-8-ou-9-anos', t:'8 ou 9 anos', f:'Nessa fase chegam a tabuada e a divisão, justamente onde muita criança trava.'},
+    {e:'quiz-04-10-anos', t:'10 anos', f:'Com 10 anos, os Mundos 3 e 4 ajudam a firmar a tabuada e a divisão, e os primeiros viram revisão.'} ]},
+  { id:'dif', q:'Onde a matemática mais pega hoje?', o:[
+    {e:'quiz-05-conta-nos-dedos', t:'Ainda conta nos dedos', w:1, f:'Contar nos dedos não é problema: é sinal de que {N} precisa VER a quantidade. O Mundo 1 começa exatamente assim, empilhando blocos.'},
+    {e:'quiz-06-subtracao-trava', t:'Somar vai, mas a subtração trava', w:2, f:'Muito comum! Subtrair fica fácil quando a criança "quebra os blocos" e vê quantos sobraram. É o Mundo 2.'},
+    {e:'quiz-07-tabuada-nao-entra', t:'A tabuada não entra na cabeça', w:3, f:'Decorar sem entender some no dia seguinte. No Mundo 3, multiplicar é construir fileiras iguais: primeiro vê, depois decora.'},
+    {e:'quiz-08-divisao-e-misterio', t:'A divisão é um mistério', w:4, f:'Dividir é repartir os blocos entre os amigos. Quando {N} vê isso, a conta deixa de ser mistério. É o Mundo 4.'},
+    {e:'quiz-09-nao-sei-dizer', t:'Não sei dizer bem', w:0, f:'Sem problema! As missões têm 3 níveis, então você vai descobrir rapidinho onde {N} está.'} ]},
+  { id:'licao', q:'Como é a hora da lição aí em casa?', o:[
+    {e:'quiz-10-vira-briga', t:'Vira briga', f:'Você não está sozinho(a). Quando a lição parece obrigação, a criança foge. Por isso aqui cada página é uma MISSÃO, com chefão no final.'},
+    {e:'quiz-11-enrola-e-adia', t:'Enrola e deixa pra depois', f:'Quanto maior a tarefa parece, mais a criança adia. Uma missão curta de 15 minutos tem começo, meio e fim.'},
+    {e:'quiz-12-faz-rapido-sem-entender', t:'Faz rápido, mas sem entender', f:'Fazer sem entender não fica. Com os blocos, {N} primeiro VÊ a conta e só depois faz de cabeça.'},
+    {e:'quiz-13-tranquila-sem-vontade', t:'É tranquila, mas sem vontade', f:'Já é um bom começo! Falta o motivo para querer voltar: história, chefões e recompensas.'} ]},
+  { id:'gosto', q:'O que mais prende a atenção de {N}?', o:[
+    {e:'quiz-14-jogos-de-blocos', t:'Jogos de construir com blocos', f:'Perfeito! {N} já pensa em blocos. A gente usa isso a favor da matemática.'},
+    {e:'quiz-15-videogame', t:'Videogame em geral', f:'Missões, níveis, chefões e recompensas: é a linguagem que {N} já conhece, agora no papel.'},
+    {e:'quiz-16-historias-e-desenhos', t:'Histórias e desenhos', f:'Então vai gostar do Theo e da Lia: cada mundo começa com uma história curta.'},
+    {e:'quiz-17-montar-com-as-maos', t:'Montar e mexer com as mãos', f:'Ótimo! Aprender vendo e mexendo é a base da Missão Blocos. Dá até para usar blocos de brinquedo junto.'} ]},
+  { id:'tela', q:'Quanto tempo de tela {N} passa por dia?', o:[
+    {e:'quiz-18-menos-de-1-hora', t:'Menos de 1 hora'},
+    {e:'quiz-19-1-a-2-horas', t:'De 1 a 2 horas'},
+    {e:'quiz-20-2-a-4-horas', t:'De 2 a 4 horas'},
+    {e:'quiz-21-mais-de-4-horas', t:'Mais de 4 horas'} ], f:'A ideia não é brigar com a tela. É trocar 15 minutos dela por uma aventura no papel, com o mesmo clima de jogo.'},
+  { id:'tempo', q:'Quanto tempo você consegue sentar junto por dia?', o:[
+    {e:'quiz-22-5-a-10-minutos-ritmo', t:'5 a 10 minutos', f:'Dá! Uma missão leva cerca de 15 minutos, e no começo basta você ler a instrução junto.'},
+    {e:'quiz-23-uns-15-minutos', t:'Uns 15 minutos', f:'É exatamente o que a Missão Blocos pede: 15 minutos e 1 missão por dia.'},
+    {e:'quiz-24-30-minutos-ou-mais', t:'30 minutos ou mais', f:'Ótimo! Dá para fazer 2 missões nos dias de mais vontade.'},
+    {e:'quiz-25-quase-nada', t:'Quase nada', f:'As instruções são curtas e diretas. Com o tempo, {N} faz mais sozinho(a), e você só corrige com o gabarito, em segundos.'} ]},
+  { id:'premio', q:'Quando {N} consegue algo difícil...', o:[
+    {e:'quiz-26-fica-orgulhoso', t:'Fica todo orgulhoso', f:'Então vai amar pintar um bloco de ouro a cada missão e ganhar o certificado no final.'},
+    {e:'comum-03-premio-bonus-spoiler', t:'Quer logo um prêmio', f:'A Tabela de Recompensas tem um espaço para vocês combinarem um prêmio ao fim de cada mundo.'},
+    {e:'quiz-27-perde-o-interesse', t:'Perde o interesse rápido', f:'Por isso as missões são curtas e cada mundo tem um chefão para vencer. Sempre tem um próximo objetivo.'},
+    {e:'quiz-28-desiste-antes', t:'Costuma desistir antes', f:'Os 3 níveis ajudam: começa no ⭐ fácil, ganha confiança e só depois sobe para o ⭐⭐⭐.'} ]},
+  { id:'leitura', q:'E a leitura? {N} já lê sozinho(a)?', o:[
+    {e:'quiz-29-le-bem', t:'Lê bem', f:'Ótimo! Então o foco agora é a matemática.', r:0},
+    {e:'quiz-30-le-devagar', t:'Lê devagar, com ajuda', f:'Anotado! A Missão Blocos também tem uma aventura de Leitura e Escrita. Depois a gente te mostra.', r:1},
+    {e:'quiz-31-aprendendo-as-letras', t:'Ainda está aprendendo as letras', f:'Anotado! A Missão Blocos também tem uma aventura de Leitura e Escrita. Depois a gente te mostra.', r:1},
+    {e:'quiz-32-ainda-nao-le', t:'Ainda não lê', f:'Anotado! A Missão Blocos também tem uma aventura de Leitura e Escrita. Depois a gente te mostra.', r:1} ]}
+];
+
+const MUNDOS = {
+  1:{nome:'A Floresta da Soma', img:'m1', txt:'Soma com blocos até a conta armada com "vai um". O chefão é o Golem da Soma.', pag:'oferta/img/pag07.webp'},
+  2:{nome:'A Caverna da Subtração', img:'m2', txt:'De quebrar blocos até a subtração com empréstimo. A chefona é a Aranha da Subtração.', pag:'oferta/img/pag17.webp'},
+  3:{nome:'O Castelo da Multiplicação', img:'m3', txt:'Das fileiras de blocos até todas as tabuadas. O chefão é o Dragão da Multiplicação.', pag:'oferta/img/pag27.webp'},
+  4:{nome:'O Vulcão da Divisão', img:'m4', txt:'De repartir blocos até a divisão com resto. O chefão é o Rei Magma.', pag:'oferta/img/pag37.webp'}
+};
+
+const S = { nome:'', a:{}, step:-1 };
+const app = document.getElementById('app'), prog = document.getElementById('prog'), back = document.getElementById('back');
+const I = n => `<img class="ic" src="ic/${n}.webp" alt="">`;
+const N = () => S.nome || 'seu pequeno';
+const fill = s => s.replaceAll('{N}', N());
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function track(ev, data){ try{ if(window.fbq) fbq('trackCustom', ev, data||{}); }catch(e){} }
+function top0(){ window.scrollTo({top:0, behavior:'smooth'}); }
+
+function drawProg(){
+  const total = Q.length + 1;
+  prog.hidden = S.step < 0 || S.step > Q.length;
+  prog.innerHTML = Array.from({length:total}, (_, i) => `<i class="${i <= S.step ? 'on' : ''}"></i>`).join('');
+  back.classList.toggle('on', S.step >= 0 && S.step <= Q.length);
+}
+
+function intro(){
+  S.step = -1; drawProg();
+  app.innerHTML = `<section class="screen on">
+    <h1>Descubra em 1 minuto como fazer seu filho gostar de matemática</h1>
+    <p class="sub" style="margin-top:10px">Responda 8 perguntas rápidas e receba um plano de início feito para a sua criança.</p>
+    <div class="hero"><img src="${IMG.theo}" alt="Theo"><img src="${IMG.lia}" alt="Lia"></div>
+    <button class="btn" id="go">Começar o quiz →</button>
+    <p class="mini">Leva menos de 1 minuto · Grátis</p>
+  </section>`;
+  document.getElementById('go').onclick = () => { track('QuizStart'); askName(); };
+}
+
+function askName(){
+  S.step = 0; drawProg(); top0();
+  app.innerHTML = `<section class="screen on">
+    <div class="q-head"><img src="${IMG.theo}" alt=""><div class="bub"><div class="q-n">Antes de começar</div><h2>Qual é o nome do seu pequeno aventureiro?</h2></div></div>
+    <input class="name" id="nm" maxlength="20" placeholder="Digite o primeiro nome" value="${esc(S.nome)}" autocomplete="off">
+    <button class="btn" id="ok">Continuar →</button>
+    <button class="link" id="skip">Prefiro não dizer</button>
+  </section>`;
+  const nm = document.getElementById('nm');
+  const go = () => { S.nome = nm.value.trim().split(/\s+/)[0] || ''; if (S.nome) S.nome = S.nome[0].toUpperCase() + S.nome.slice(1); ask(0); };
+  document.getElementById('ok').onclick = go;
+  nm.onkeydown = e => { if (e.key === 'Enter') go(); };
+  document.getElementById('skip').onclick = () => { S.nome = ''; ask(0); };
+}
+
+function ask(i){
+  if (i >= Q.length) return loading();
+  S.step = i + 1; drawProg(); top0();
+  const q = Q[i];
+  app.innerHTML = `<section class="screen on">
+    <div class="q-head"><img src="${i % 2 ? IMG.lia : IMG.theo}" alt=""><div class="bub"><div class="q-n">Pergunta ${i + 1} de ${Q.length}</div><h2>${esc(fill(q.q))}</h2></div></div>
+    <div class="opts">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><span class="em"><img class="ic" src="ic/${o.e}.webp" alt=""></span><span>${o.t}</span></button>`).join('')}</div>
+    <div class="fb" id="fb"><img src="${IMG.ideia}" alt="Lia"><p id="fbt"></p></div>
+    <button class="btn" id="nx" disabled>Próxima →</button>
+  </section>`;
+  const nx = document.getElementById('nx');
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    app.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    const o = q.o[+b.dataset.k];
+    S.a[q.id] = o;
+    const f = o.f || q.f;
+    document.getElementById('fbt').innerHTML = esc(fill(f)).replace(/⭐/g, I('comum-02-estrela-dos-niveis'));
+    const fb = document.getElementById('fb'); fb.classList.remove('on'); void fb.offsetWidth; fb.classList.add('on');
+    nx.disabled = false;
+    setTimeout(() => nx.scrollIntoView({behavior:'smooth', block:'nearest'}), 60);
+  });
+  nx.onclick = () => ask(i + 1);
+  if (S.a[q.id]) { const k = q.o.indexOf(S.a[q.id]); if (k >= 0) app.querySelectorAll('.opt')[k].click(); }
+}
+
+function goBack(){
+  if (S.step <= 0) return intro();
+  if (S.step === 1) return askName();
+  ask(S.step - 2);
+}
+back.onclick = goBack;
+
+function loading(){
+  S.step = Q.length + 1; drawProg(); top0();
+  app.innerHTML = `<section class="screen on load">
+    <h2>Montando o plano de ${esc(N())}...</h2>
+    <img src="${IMG.ideia}" alt="Lia">
+    <ul class="steps"><li>${I('quiz-14-jogos-de-blocos')} Escolhendo o mundo de início</li><li>${I('quiz-22-5-a-10-minutos-ritmo')} Ajustando o ritmo de 15 minutos</li><li>${I('comum-04-trofeu')} Separando as recompensas</li></ul>
+  </section>`;
+  const li = app.querySelectorAll('.steps li');
+  li.forEach((el, k) => setTimeout(() => { el.classList.add('on'); el.querySelector('img').src = 'ic/comum-01-item-de-lista-check.webp'; }, 600 + k * 650));
+  setTimeout(result, 600 + li.length * 650 + 400);
+}
+
+function mundo(){
+  const w = S.a.dif && S.a.dif.w;
+  if (w) return w;
+  const idade = S.a.idade ? Q[0].o.indexOf(S.a.idade) : 1;
+  return idade >= 2 ? 3 : 1;
+}
+
+function result(){
+  const w = mundo(), m = MUNDOS[w], n = esc(N());
+  const why = [];
+  const L = S.a.licao ? Q[2].o.indexOf(S.a.licao) : -1;
+  why.push([I('quiz-33-por-que-vai-funcionar'), [
+    'A lição vira <b>missão com chefão</b>: sai a briga, entra o desafio.',
+    'Missões curtas de <b>15 minutos</b>, com começo, meio e fim: fácil de não adiar.',
+    'Primeiro <b>vê com blocos</b>, depois entende: nada de fazer sem entender.',
+    '<b>História, chefões e recompensas</b> dão o motivo que faltava para voltar.'][L] || 'A lição vira <b>missão com chefão</b>.']);
+  const G = S.a.gosto ? Q[3].o.indexOf(S.a.gosto) : -1;
+  why.push([I('quiz-14-jogos-de-blocos'), [
+    `${n} já ama blocos: aqui <b>somar é empilhar e dividir é repartir</b>.`,
+    `Fala a língua dos jogos que ${n} já conhece: <b>níveis, mundos e chefões</b>.`,
+    `Cada mundo começa com uma <b>história do Theo e da Lia</b>.`,
+    `Aprender <b>vendo e mexendo</b>, do jeito que ${n} gosta.`][G] || 'Aprender <b>vendo e mexendo</b>.']);
+  const P = S.a.premio ? Q[6].o.indexOf(S.a.premio) : -1;
+  why.push([I('comum-04-trofeu'), [
+    'Um <b>bloco de ouro</b> para pintar a cada missão e o <b>certificado</b> no final.',
+    '<b>Prêmio combinado com você</b> ao fim de cada mundo, na Tabela de Recompensas.',
+    'Sempre tem um <b>próximo chefão</b> para vencer: o interesse não esfria.',
+    'Começa no <b>⭐ fácil</b> e só sobe quando estiver confiante.'][P] || 'Recompensas a cada missão.']);
+  const T = S.a.tempo ? Q[5].o.indexOf(S.a.tempo) : 1;
+  const ritmo = ['1 missão por dia, uns 15 minutos. No começo, leia a instrução junto.', '1 missão por dia, 15 minutos, sempre no mesmo horário.', '1 a 2 missões por dia, nos dias de mais vontade.', '1 missão por dia. Você só corrige com o gabarito, em segundos.'][T];
+
+  track('QuizComplete', {mundo: w});
+  S.step = Q.length + 2; drawProg(); top0();
+  app.innerHTML = `<section class="screen on">
+    <div style="text-align:center"><img src="${IMG.festa}" alt="Theo e Lia comemorando" style="height:130px;width:auto"></div>
+    <h1 style="text-align:center;margin-top:6px">O plano de ${n} está pronto!</h1>
+    <div class="res-card"><div class="world"><img src="${IMG[m.img]}" alt=""><div><span class="tag">COMECE POR AQUI</span><b>Mundo ${w}: ${m.nome}</b><p>${m.txt}</p></div></div></div>
+    <div class="res-card"><h3>Por que vai funcionar para ${n}</h3><ul class="why">${why.map(([e, t]) => `<li><span>${e}</span><div>${t.replace(/⭐/g, I('comum-02-estrela-dos-niveis'))}</div></li>`).join('')}</ul></div>
+    <div class="res-card"><h3>${I('quiz-22-5-a-10-minutos-ritmo')} Ritmo ideal</h3><p style="font-size:16px;line-height:1.4">${ritmo}</p></div>
+    <div class="res-card spo-card"><span class="tag">${I('comum-03-premio-bonus-spoiler')} SPOILER</span><h3>Uma espiada na primeira missão de ${n}</h3>
+      <p class="mut-s">Página real do Mundo ${w}, da apostila Missão Blocos: Matemática.</p>
+      <div class="spoiler"><img src="${m.pag}" alt="Prévia da Missão 1 do Mundo ${w}"><div class="fade"><span class="lock">${I('comum-05-cadeado')} Continua na apostila completa</span></div></div>
+      <ul class="inc"><li>${I('comum-01-item-de-lista-check')} 4 mundos + Missão Final</li><li>${I('comum-01-item-de-lista-check')} 200 exercícios em 3 níveis</li><li>${I('comum-01-item-de-lista-check')} Recompensas, certificado e gabarito</li></ul>
+      <a class="btn gold" id="cta" href="#">QUERO O CONTEÚDO COMPLETO →</a>
+    </div>
+    <div class="trust"><span>${I('comum-05-cadeado')} Compra segura</span><span>${I('comum-07-acesso-no-e-mail')} Acesso imediato</span><span>${I('comum-06-garantia')} Garantia de 7 dias</span></div>
+  </section>`;
+  const u = new URL(SALES_URL, location.href);
+  new URLSearchParams(location.search).forEach((v, k) => u.searchParams.set(k, v));
+  u.searchParams.set('mundo', w);
+  const cta = document.getElementById('cta');
+  cta.href = u.toString();
+  cta.onclick = () => track('QuizCTA', {mundo: w});
+}
+
+intro();
+</script>
+</body>
+</html>

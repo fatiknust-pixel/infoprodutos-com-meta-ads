@@ -1,0 +1,51 @@
+p='gerar_leitura.py'; s=open(p).read()
+def R(a,b,cnt=1):
+    global s
+    assert s.count(a)==cnt, (s.count(a),a); s=s.replace(a,b)
+R("Faça 1 ou 2 missões por dia, sempre no mesmo horário.","Faça de 1 a 2 missões por dia, sempre no mesmo horário.")
+R("Plano sugerido: 5 semanas, 2 missões por dia","Plano sugerido: cerca de 5 semanas, 1 a 2 missões por dia")
+R("Os menores podem parar no ★★ e voltar depois.</p>","A idade é só uma referência: observe também o quanto a criança já lê e escreve. Se ela ainda está começando, fique no ★ e no ★★ e volte ao ★★★ depois.</p>")
+R("<li><b>Leia em voz alta junto.</b> Nas primeiras missões, você lê a instrução e a criança faz. Aos poucos, ela passa a ler sozinha.</li>",
+  "<li><b>Leia em voz alta junto.</b> Nas primeiras missões, você lê a instrução e a criança faz. Aos poucos, ela passa a ler sozinha.</li>\n<li><b>Diga o nome das figuras.</b> Se a criança chamar uma figura por outro nome (capela em vez de igreja, macaquinho em vez de macaco), diga o nome esperado antes de ela responder.</li>")
+R("As vogais são A, E, I, O, U. Elas estão em todas as palavras! Complete","As vogais são A, E, I, O, U. Todas as palavras desta missão têm vogais. Complete")
+R("Cubra as letras cinzas com o lápis, sempre de cima para baixo. Depois escreva sozinho no espaço vazio.","Cubra as letras cinzas com o lápis, devagar, seguindo o modelo. Depois escreva sozinho entre as linhas-guia.")
+R("Depois pinte as palavras MAIORES.","Depois pinte as palavras que têm mais letras.")
+R("Maiores: MACACO, BANANA e TOMATE (6 letras)","Com mais letras: MACACO, BANANA e TOMATE (6 letras)")
+R("gnome='Golem',","gnome='Golem', art='o',"); R("gnome='Aranha',","gnome='Aranha', art='a',")
+R("gnome='Dragão',","gnome='Dragão', art='o',"); R("gnome='Rei Magma',","gnome='Rei Magma', art='o',")
+R('No fim deste mundo, o {w["gnome"]}','No fim deste mundo, {w["art"]} {w["gnome"]}')
+R("'Cada consoante forma uma família com as vogais: BA, BE, BI, BO, BU. Complete as sílabas que faltam.'","'Podemos juntar consoantes e vogais para formar sílabas: B + A = BA, depois BE, BI, BO, BU. Complete as sílabas que faltam.'")
+R("dica='Toda frase começa com letra MAIÚSCULA e termina com um ponto. Exemplo: O gato dorme.'",
+  "dica='Toda frase começa com letra MAIÚSCULA. No final, pode ter ponto final (.), de interrogação (?) ou de exclamação (!). Exemplos: O gato dorme. O gato dorme? Que gato bonito!'")
+R("dica='Leia a história duas vezes. Na segunda vez, procure no texto a resposta de cada pergunta. Ela está lá!'",
+  "dica='Leia a história duas vezes. Muitas respostas estão escritas no texto: procure! Em outras perguntas, você vai pensar e dar a sua opinião, e aí não existe uma resposta só.'")
+R("'Receita ensina a fazer uma comida. Leia","'Uma receita ensina a preparar um alimento ou uma bebida. Leia")
+R('<div class="cert-s">DE MESTRE DA LEITURA</div>','<div class="cert-s">DE MESTRE DA LEITURA E DA ESCRITA</div>')
+R('<p>Certificamos que</p><div class="cert-line"></div>','<p>Certificamos que</p><div class="cert-nome"></div><div class="cert-nl">nome do(a) aventureiro(a)</div>')
+R('e agora é oficialmente um(a)</p>\n<div class="cert-big">★ MESTRE DA LEITURA E DA ESCRITA ★</div>','e agora é oficialmente</p>\n<div class="cert-big">★ HERÓI DO GRANDE LIVRO ★</div>')
+R("'Rima com LUA: RUA, TUA, SUA, PUA...'","'Rima com LUA: RUA, TUA, SUA (aceite outras rimas)'")
+R("'5. Porque o Rei Magma é feito de lava (é quente).'","'5. Resposta pessoal. Ex.: porque o Rei Magma é feito de lava e é quentinho.'")
+R("Lia lê um mapa.","Lia está sentada no tronco.")
+R("'Ordem: caiu na grama (1), segunda vez (2), \"Você consegue!\" (3), voou por cima do castelo (4)'","'Números, de cima para baixo: 1, 4, 2, 3'")
+R("'2. subindo / sorrindo.'","'2. subindo / sorrindo (também vale: aqui / ali).'")
+R("GAB.append(('Mundo 3 · Missão 3', [r for ws, r in frs]))","GAB.append(('Mundo 3 · Missão 3', [r for ws, r in frs] + ['Aceite outras ordens corretas, como \"Bonita é a lua.\"']))")
+R("Leia em voz alta e ligue as palavras que rimam.'","Leia em voz alta e ligue as palavras que rimam. Adulto: se precisar, leia as palavras junto com a criança.'")
+R('''f'{emo("🎲")}<span class="pal">{lac("D_D_")}</span>', f'{emo("🦆")}<span class="pal">{lac("P_T_")}</span>',''',
+  '''f'{emo("🎲")}<span>Complete:</span><span class="pal">{lac("D_D_")}</span>', f'{emo("🦆")}<span>Complete:</span><span class="pal">{lac("P_T_")}</span>',''')
+R('''<span class="pal">UVA</span><span>letras:</span>''','''<span class="pal">UVA</span><span>Quantas letras?</span>''')
+R('''<span class="pal">GIRAFA</span><span>letras:</span>''','''<span class="pal">GIRAFA</span><span>Quantas letras?</span>''')
+R('''<span>Primeira letra:</span>''','''<span>Escreva a primeira letra:</span>''',2)
+R('''f'{emo("🎂")}<span class="pal">BO + LO =</span>''','''f'{emo("🎂")}<span>Junte:</span><span class="pal">BO + LO =</span>''')
+R('''f'{emo("🪁")}<span class="sbs">{comfalta("PI-PA", 1)}</span>''','''f'{emo("🪁")}<span>Complete:</span><span class="sbs">{comfalta("PI-PA", 1)}</span>''')
+R('''f'{emo("🧳")}<span class="emb">LA · MA</span>''','''f'{emo("🧳")}<span>Arrume:</span><span class="emb">LA · MA</span>''')
+R('''f'{emo("🔑")}<span class="pal">{chm("__AVE")}</span>',''','''f'{emo("🔑")}<span>CH, LH ou NH?</span><span class="pal">{chm("__AVE")}</span>',''')
+R('''f'{emo("🐔")}<span class="pal">{chm("GALI__A")}</span>']''','''f'{emo("🐔")}<span>CH, LH ou NH?</span><span class="pal">{chm("GALI__A")}</span>']''')
+R('''g3 = [f'{emo("🦆")}{boxes(4)}', f'{emo("🍇")}{boxes(3)}', '<span class="chips">''',
+  '''g3 = [f'<span class="cmd">Escreva o nome:</span>{emo("🦆")}{boxes(4)}', f'<span class="cmd">Escreva o nome:</span>{emo("🍇")}{boxes(3)}', '<span class="cmd">Arrume a frase:</span><span class="chips">''')
+R("""'<span class="fr err">o dragão voa</span><span class="linha wide"></span>', '<span class="fr">O <span class=lin2></span> brilha""",
+  """'<span class="cmd">Corrija (maiúscula e ponto):</span><span class="fr err">o dragão voa</span><span class="linha wide"></span>', '<span class="cmd">Escolha a palavra certa:</span><span class="fr">O <span class=lin2></span> brilha""")
+R("""f'{emo("🐸")}<span class="fr">um sapo → dois</span>""","""f'<span class="cmd">Complete:</span>{emo("🐸")}<span class="fr">um sapo → dois</span>""")
+R("""'<h3 class="h3">Agora escreva o seu nome, uma letra em cada bloco:</h3><div class="nome">' + ''.join('<span class="tile vazio"></span>' for _ in range(12)) + '</div>'""",
+  """'<h3 class="h3">Agora escreva o seu nome, uma letra em cada bloco (use a 2ª fileira se precisar):</h3><div class="nome">' + ''.join('<span class="tile vazio"></span>' for _ in range(20)) + '</div>'""")
+R("{img(I[w[\"bloco\"]], 'selo-img')}","{img(LA[w[\"bloco\"]], 'selo-img')}")
+open(p,'w').write(s); print('ok')

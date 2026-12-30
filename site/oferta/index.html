@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missão Blocos · Matemática</title>
+<meta name="description" content="Apostila para imprimir: as 4 operações numa aventura de blocos, com missões, chefões e recompensas. Para crianças de 6 a 10 anos.">
+<meta property="og:title" content="Missão Blocos · Matemática">
+<meta property="og:description" content="As 4 operações numa aventura de blocos, em 15 minutos por dia.">
+<meta property="og:image" content="img/pag01.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+
+<!-- ===== CONFIGURAÇÃO ===== -->
+<script>
+  const CHECKOUT_URL = 'https://pay.kiwify.com.br/SEU-LINK';   // link do checkout da Kiwify
+  const PARCELAS = '';            // ex.: 'ou em até 3x no cartão' (deixe vazio para esconder)
+  const CONTATO = '';             // ex.: 'contato@seudominio.com' (aparece no rodapé)
+  const RAZAO = '';               // ex.: 'Fulano de Tal · CNPJ 00.000.000/0001-00'
+  const LINK_PRIVACIDADE = '';    // link da Política de Privacidade
+  const LINK_TERMOS = '';         // link dos Termos de Uso
+</script>
+<!-- [COLE AQUI O CÓDIGO DO PIXEL DO META] -->
+
+<style>
+:root{
+  --sky1:#cfeeff; --sky2:#fff6e5; --ink:#1f2d3a; --mut:#5d6b78;
+  --blue:#1d4e89; --green:#3fa34d; --green-d:#2c7a37; --gold:#f2b632; --gold-d:#c98d12;
+  --card:#ffffff; --line:#e3e9ef; --soft:#fffbea;
+  --w1:#3fa34d; --w2:#5b6b7f; --w3:#c47a2c; --w4:#e0561f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--sky2);scroll-behavior:smooth}
+body{font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 900px);-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.45}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+section{padding:34px 0}
+section.wrap{padding-top:38px;padding-bottom:6px}
+.logo{font-family:Silkscreen,monospace;font-size:15px;color:#b9772f;letter-spacing:1px;text-shadow:0 2px 0 #f6d9a6;text-align:center;padding-top:16px}
+h1{font-size:30px;line-height:1.15;color:var(--blue);font-weight:700}
+h2{font-size:25px;line-height:1.2;color:var(--blue);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;color:var(--blue);font-weight:600;line-height:1.25}
+p+p{margin-top:10px}
+.sub{font-size:18px;color:var(--mut);margin-top:10px}
+.mut{color:var(--mut)}
+b,strong{font-weight:600}
+.center{text-align:center}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:19px;color:#3b2a05;background:var(--gold);border:0;border-bottom:5px solid var(--gold-d);border-radius:14px;padding:17px 14px;cursor:pointer;text-align:center;text-decoration:none;margin-top:18px;letter-spacing:.2px}
+.btn:active{transform:translateY(2px);border-bottom-width:3px}
+.trust{display:flex;justify-content:center;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px}
+.blocks{display:flex;gap:4px;justify-content:center;margin:2px 0 0}
+.blocks i{width:14px;height:14px;border-radius:3px;background:var(--gold);border:1px solid var(--gold-d)}
+.blocks i:nth-child(3n+2){background:var(--green);border-color:var(--green-d)}
+.blocks i:nth-child(3n){background:#8a6a4a;border-color:#6b4f35}
+
+img.ic{display:inline-block!important;width:1.35em!important;height:1.35em!important;vertical-align:-.32em;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.ops b img.ic{width:48px!important;height:48px!important}
+.final img.ic{width:46px!important;height:46px!important}
+.list li span:first-child img.ic,.pain li img.ic,.checks li img.ic,.anchor li img.ic{width:26px!important;height:26px!important}
+.list li span:first-child{width:28px}
+/* topo */
+.hero{padding-top:14px}
+.hero-img{position:relative;margin:22px auto 6px;max-width:400px;height:300px}
+.hero-img .capa{position:absolute;left:50%;top:0;width:200px;transform:translateX(-50%) rotate(-3deg);border-radius:6px;box-shadow:0 14px 30px #1d4e8940}
+.hero-img .h-theo{position:absolute;left:0;bottom:0;height:200px;width:auto}
+.hero-img .h-lia{position:absolute;right:0;bottom:0;height:200px;width:auto}
+.checks{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:18px}
+.checks li{display:flex;gap:10px}
+.res{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--green);border-radius:16px;padding:12px 14px;margin-top:16px}
+.res img{width:64px;flex-shrink:0}
+.res .tag{font-size:12px;font-weight:600;color:#fff;background:var(--green);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:2px}
+
+/* identificação */
+.pain{list-style:none;display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.pain li{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px}
+.quote{background:var(--soft);border:2px dashed var(--gold);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;margin-top:14px}
+.quote img{height:80px;width:auto;flex-shrink:0}
+
+/* virada */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.vs figure{text-align:center;font-size:14px;color:var(--mut)}
+.vs .bad{background:#eef0f2;border:2px solid #d5d9dd;border-radius:8px;aspect-ratio:640/905;padding:12% 10%;display:flex;flex-direction:column;gap:9%;filter:grayscale(1)}
+.vs .bad span{display:block;font-size:13px;color:#8a9097;text-align:left;border-bottom:1px solid #c9ced3;padding-bottom:4px}
+.vs img{border-radius:8px;box-shadow:0 6px 16px #0002;border:1px solid var(--line)}
+.vs figcaption{margin-top:6px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ops div{background:#fff;border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;padding:12px;font-size:16px}
+.ops b{display:block;font-size:26px;line-height:1;margin-bottom:6px}
+
+/* mundos */
+.worlds{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.world{background:#fff;border:2px solid var(--line);border-left:8px solid var(--c);border-radius:16px;padding:14px;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;position:relative}
+.world.pick{border-color:var(--green);box-shadow:0 0 0 3px #3fa34d33}
+.world .pk{position:absolute;top:-11px;right:12px;font-size:12px;font-weight:600;background:var(--green);color:#fff;border-radius:6px;padding:2px 8px}
+.world img{width:84px}
+.world h3{color:var(--c)}
+.world p{font-size:15px;color:var(--mut);margin-top:3px}
+.final{display:flex;gap:10px;align-items:center;background:var(--blue);color:#fff;border-radius:16px;padding:14px}
+.final b{font-size:18px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin:16px -16px 0;padding-left:16px;padding-right:16px}
+.strip figure{flex:0 0 62%;scroll-snap-align:center;font-size:14px;color:var(--mut);text-align:center}
+.strip img{border-radius:8px;box-shadow:0 6px 16px #0002;border:1px solid var(--line);margin-bottom:6px}
+.hint{font-size:13px;color:var(--mut);text-align:center}
+.list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.list li{display:flex;gap:10px}
+.list li span:first-child{flex-shrink:0;width:26px;text-align:center}
+.extras{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.extras figure{text-align:center;font-size:13px;color:var(--mut)}
+.extras img{border-radius:6px;box-shadow:0 4px 10px #0002;border:1px solid var(--line);margin-bottom:6px}
+
+/* bônus */
+.bonus{background:linear-gradient(135deg,#fff7dc,#fff);border:3px solid var(--gold);border-radius:18px;padding:18px;display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center}
+.bonus img{border-radius:6px;box-shadow:0 6px 14px #0002}
+.bonus .tag{font-size:12px;font-weight:700;color:#3b2a05;background:var(--gold);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:6px}
+
+/* para quem */
+.yes li span:first-child{color:var(--green)}
+.tip{background:#e9f6ea;border:2px solid #bfe3c3;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:16px}
+
+/* preço */
+.price-box{background:#fff;border:3px solid var(--green);border-radius:20px;padding:20px 18px;text-align:center;box-shadow:0 10px 30px #1d4e8920}
+.price-box .inc{list-style:none;text-align:left;margin:12px 0 14px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.price-box .por{font-size:18px;color:var(--mut)}
+.price-box .val{font-size:56px;font-weight:700;color:var(--green-d);line-height:1.05}
+.price-box .val small{font-size:26px}
+.anchor{list-style:none;display:flex;flex-direction:column;gap:8px;margin:12px 0 18px}
+.anchor li{display:flex;gap:10px}
+
+/* garantia */
+.guar{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.seal{width:96px;height:96px;border-radius:50%;background:var(--gold);border:4px dashed #fff;outline:3px solid var(--gold-d);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#3b2a05;font-weight:700;line-height:1}
+.seal b{font-size:34px}
+.seal span{font-size:12px;letter-spacing:.5px}
+
+/* faq */
+details{background:#fff;border:2px solid var(--line);border-radius:14px;margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:14px 44px 14px 14px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--green)}
+details[open] summary::after{content:'−'}
+details p{padding:0 14px 14px;color:var(--mut)}
+
+footer{padding:30px 0 110px;text-align:center;font-size:13px;color:#8795a3}
+footer a{color:#8795a3}
+footer p+p{margin-top:6px}
+
+/* barra fixa */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;backdrop-filter:blur(6px);border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:10}
+.sticky.on{transform:none}
+.sticky .in{max-width:560px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.sticky .p{font-size:14px;color:var(--mut);line-height:1.2;white-space:nowrap}
+.sticky .p b{font-size:22px;color:var(--green-d);display:block}
+.sticky .btn{margin:0;padding:13px 10px;font-size:17px}
+@media (min-width:600px){ h1{font-size:36px} .hero-img{height:340px} .hero-img .capa{width:230px} .hero-img .h-theo,.hero-img .h-lia{height:230px} }
+</style>
+</head>
+<body>
+
+<!-- SEÇÃO 1: TOPO -->
+<header class="wrap hero">
+  <div class="logo">MISSÃO BLOCOS</div>
+  <div class="blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="res" hidden></div>
+  <h1 style="margin-top:18px">Seu filho aprendendo as 4 operações brincando de construir com blocos, em 15 minutos por dia</h1>
+  <p class="sub">Uma apostila para imprimir com missões, chefões e recompensas, feita para crianças de <b>6 a 10 anos</b> que amam jogos de blocos.</p>
+  <div class="hero-img">
+    <img class="capa" src="img/pag01.webp" alt="Capa da apostila Missão Blocos: Matemática" width="640" height="905">
+    <img class="h-theo" src="img/theo.webp" alt="Theo" width="300" height="468">
+    <img class="h-lia" src="img/lia.webp" alt="Lia" width="260" height="434">
+  </div>
+  <ul class="checks">
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span>Soma, subtração, multiplicação e divisão</span></li>
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span><b>200 exercícios</b> em 3 níveis de dificuldade</span></li>
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span>Acesso imediato · Imprima quantas vezes quiser</span></li>
+  </ul>
+  <a class="btn cta" href="#preco">QUERO A MISSÃO BLOCOS →</a>
+  <div class="trust"><span><img class="ic" src="../ic/comum-05-cadeado.webp" alt=""> Compra segura</span><span><img class="ic" src="../ic/comum-06-garantia.webp" alt=""> Garantia de 7 dias</span></div>
+</header>
+
+<!-- SEÇÃO 2: IDENTIFICAÇÃO -->
+<section class="wrap">
+  <h2>A lição de matemática virou briga aí em casa?</h2>
+  <p>A gente conhece a cena:</p>
+  <ul class="pain">
+    <li><span><img class="ic" src="../ic/pagina-01-folha-de-exercicios.webp" alt=""></span><span>A folha de exercícios na mesa e a criança olhando para o teto.</span></li>
+    <li><span><img class="ic" src="../ic/pagina-02-nao-sei-e-chato.webp" alt=""></span><span>"Não sei", "é chato", "depois eu faço"...</span></li>
+    <li><span><img class="ic" src="../ic/pagina-03-tabuada-esquecida.webp" alt=""></span><span>A tabuada decorada hoje e esquecida amanhã.</span></li>
+    <li><span><img class="ic" src="../ic/pagina-04-sem-saber-explicar.webp" alt=""></span><span>E você sem saber explicar de um jeito que ela entenda.</span></li>
+  </ul>
+  <p>Enquanto isso, no jogo de blocos, a mesma criança <b>conta recursos, planeja construções e resolve problemas por horas</b>, sem ninguém pedir.</p>
+  <div class="quote"><img src="img/ideia.webp" alt="Lia" width="254" height="434"><h3>E se a matemática fosse assim?</h3></div>
+</section>
+
+<!-- SEÇÃO 3: A VIRADA -->
+<section class="wrap">
+  <h2>Crianças aprendem quando VEEM e MEXEM</h2>
+  <p>A maioria das crianças não tem dificuldade com matemática. Elas têm dificuldade com <b>números soltos no papel</b>, que não significam nada para elas.</p>
+  <div class="vs">
+    <figure><div class="bad"><span>1) 7 + 5 = ____</span><span>2) 9 + 6 = ____</span><span>3) 8 + 4 = ____</span><span>4) 6 + 7 = ____</span><span>5) 5 + 9 = ____</span></div><figcaption><img class="ic" src="../ic/pagina-05-folha-comum.webp" alt=""> Folha comum</figcaption></figure>
+    <figure><img src="img/pag07.webp" alt="Página real da Missão 1: Empilhando blocos" loading="lazy" width="640" height="905"><figcaption><img class="ic" src="../ic/pagina-06-missao-blocos.webp" alt=""> Missão Blocos</figcaption></figure>
+  </div>
+  <p>Na <b>Missão Blocos</b>, cada conta vira algo que a criança enxerga:</p>
+  <div class="ops">
+    <div><b><img class="ic" src="../ic/pagina-07-somar.webp" alt=""></b><strong>Somar</strong> é empilhar blocos</div>
+    <div><b><img class="ic" src="../ic/pagina-08-subtrair.webp" alt=""></b><strong>Subtrair</strong> é quebrar blocos e ver quantos sobraram</div>
+    <div><b><img class="ic" src="../ic/pagina-09-multiplicar.webp" alt=""></b><strong>Multiplicar</strong> é construir fileiras iguais</div>
+    <div><b><img class="ic" src="../ic/pagina-10-dividir.webp" alt=""></b><strong>Dividir</strong> é repartir os blocos entre os amigos</div>
+  </div>
+  <p style="margin-top:14px">Primeiro ela <b>vê</b>, depois <b>entende</b> e só então faz de cabeça. Com história, personagens e chefões, ela não sente que está "fazendo lição": está <b>ajudando o Theo e a Lia a vencer a aventura</b>.</p>
+</section>
+
+<!-- SEÇÃO 4: O QUE VEM DENTRO -->
+<section class="wrap">
+  <h2>Uma aventura em 4 mundos, com 50 páginas</h2>
+  <div class="worlds">
+    <div class="world" data-w="1" style="--c:var(--w1)"><img src="img/golem.webp" alt="Golem da Soma" loading="lazy"><div><h3>Mundo 1: A Floresta da Soma</h3><p>Da soma com blocos até a conta armada com "vai um". Chefão: o Golem da Soma.</p></div></div>
+    <div class="world" data-w="2" style="--c:var(--w2)"><img src="img/aranha.webp" alt="Aranha da Subtração" loading="lazy"><div><h3>Mundo 2: A Caverna da Subtração</h3><p>De quebrar blocos até a subtração com empréstimo. Chefona: a Aranha da Subtração.</p></div></div>
+    <div class="world" data-w="3" style="--c:var(--w3)"><img src="img/dragao.webp" alt="Dragão da Multiplicação" loading="lazy"><div><h3>Mundo 3: O Castelo da Multiplicação</h3><p>Das fileiras de blocos até todas as tabuadas e a conta armada. Chefão: o Dragão da Multiplicação.</p></div></div>
+    <div class="world" data-w="4" style="--c:var(--w4)"><img src="img/magma.webp" alt="Rei Magma" loading="lazy"><div><h3>Mundo 4: O Vulcão da Divisão</h3><p>De repartir blocos até a divisão com resto. Chefão: o Rei Magma.</p></div></div>
+    <div class="final"><span style="font-size:30px"><img class="ic" src="../ic/comum-04-trofeu.webp" alt=""></span><div><b>Missão Final: O Portal dos Mestres</b><br><span style="font-size:15px;opacity:.9">Todas as operações juntas.</span></div></div>
+  </div>
+
+  <h3 style="margin-top:26px">Veja páginas de verdade da apostila</h3>
+  <div class="strip">
+    <figure><img src="img/pag17.webp" alt="Mundo 2, Missão 1" loading="lazy" width="640" height="905">Mundo 2 · Quebrando blocos</figure>
+    <figure><img src="img/pag27.webp" alt="Mundo 3, Missão 1" loading="lazy" width="640" height="905">Mundo 3 · Fileiras de blocos</figure>
+    <figure><img src="img/pag37.webp" alt="Mundo 4, Missão 1" loading="lazy" width="640" height="905">Mundo 4 · Repartindo blocos</figure>
+    <figure><img src="img/pag14.webp" alt="Chefão do Mundo 1" loading="lazy" width="640" height="905">Chefão · Golem da Soma</figure>
+  </div>
+  <p class="hint">← arraste para ver mais →</p>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Em cada mundo</h3>
+    <ul class="list">
+      <li><span><img class="ic" src="../ic/quiz-16-historias-e-desenhos.webp" alt=""></span><span>uma história curta para envolver a criança;</span></li>
+      <li><span><img class="ic" src="../ic/pagina-12-a-lia-explica-dica.webp" alt=""></span><span>a caixa <b>"A Lia explica"</b>, que ensina o conceito de um jeito simples;</span></li>
+      <li><span><img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""></span><span>8 missões em 3 níveis: <img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""> fácil, <img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""><img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""> médio, <img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""><img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""><img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""> desafio;</span></li>
+      <li><span><img class="ic" src="../ic/pagina-11-chefao.webp" alt=""></span><span>um chefão no final para testar o que ela aprendeu.</span></li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:22px">E mais:</h3>
+  <div class="extras">
+    <figure><img src="img/pag05.webp" alt="Tabela de Recompensas" loading="lazy" width="640" height="905"><img class="ic" src="../ic/pagina-13-tabela-de-recompensas.webp" alt=""> Tabela de Recompensas</figure>
+    <figure><img src="img/pag47.webp" alt="Certificado" loading="lazy" width="640" height="905"><img class="ic" src="../ic/pagina-14-certificado.webp" alt=""> Certificado de Mestre</figure>
+    <figure><img src="img/pag49.webp" alt="Gabarito" loading="lazy" width="640" height="905"><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""> Gabarito completo</figure>
+  </div>
+</section>
+
+<!-- SEÇÃO 5: BÔNUS -->
+<section class="wrap">
+  <h2><img class="ic" src="../ic/comum-03-premio-bonus-spoiler.webp" alt=""> E você ainda leva de bônus</h2>
+  <div class="bonus">
+    <img src="img/pag48.webp" alt="Guia Rápido dos Pais" loading="lazy" width="640" height="905">
+    <div><span class="tag">BÔNUS</span><h3>Guia Rápido dos Pais: "Como conduzir 15 minutos por dia sem briga"</h3><p style="font-size:15px;margin-top:6px" class="mut">Orientações práticas para a criança <i>querer</i> voltar no dia seguinte e o que fazer quando ela trava.</p></div>
+  </div>
+</section>
+
+<!-- SEÇÃO 6: PARA QUEM É -->
+<section class="wrap">
+  <h2>A Missão Blocos é para você se...</h2>
+  <ul class="list yes">
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span>seu filho tem de 6 a 10 anos (ou está aprendendo as 4 operações);</span></li>
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span>ele ama jogos de construir com blocos;</span></li>
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span>você quer ajudar em casa, mas não sabe como explicar;</span></li>
+    <li><span><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""></span><span>você prefere 15 minutos de atividade no papel a mais 1 hora de tela.</span></li>
+  </ul>
+  <h3 style="margin-top:22px">Não é para você se...</h3>
+  <ul class="list">
+    <li><span><img class="ic" src="../ic/pagina-18-nao-e-para-voce.webp" alt=""></span><span>você procura uma solução mágica sem participar (a criança precisa de você por perto, pelo menos no começo);</span></li>
+    <li><span><img class="ic" src="../ic/pagina-18-nao-e-para-voce.webp" alt=""></span><span>você não tem como imprimir (dá para usar no tablet com caneta, mas o ideal é o papel).</span></li>
+  </ul>
+  <div class="tip"><img class="ic" src="../ic/pagina-12-a-lia-explica-dica.webp" alt=""> <b>Não precisa ter nem jogar nenhum jogo.</b> A Missão Blocos é uma aventura própria, com personagens próprios: o Theo e a Lia.</div>
+</section>
+
+<!-- SEÇÃO 7: PREÇO -->
+<section class="wrap" id="preco">
+  <h2 class="center">Quanto custa ajudar seu filho a gostar de matemática?</h2>
+  <ul class="anchor">
+    <li><span><img class="ic" src="../ic/pagina-15-aula-particular.webp" alt=""></span><span>Uma única aula particular de reforço costuma custar mais do que a apostila inteira.</span></li>
+    <li><span><img class="ic" src="../ic/pagina-16-livro-da-livraria.webp" alt=""></span><span>Um livro de atividades da livraria só pode ser usado uma vez.</span></li>
+  </ul>
+  <div class="price-box">
+    <img src="img/trofeu.webp" alt="Theo e Lia com o troféu" style="height:120px;width:auto;margin:0 auto 6px" loading="lazy">
+    <h3>Missão Blocos: Matemática completa</h3>
+    <ul class="inc">
+      <li><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""> 4 mundos + Missão Final (50 páginas)</li>
+      <li><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""> 200 exercícios em 3 níveis</li>
+      <li><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""> Tabela de Recompensas e certificado</li>
+      <li><img class="ic" src="../ic/comum-01-item-de-lista-check.webp" alt=""> Gabarito completo</li>
+      <li><img class="ic" src="../ic/comum-03-premio-bonus-spoiler.webp" alt=""> Bônus: Guia Rápido dos Pais</li>
+      <li><img class="ic" src="../ic/pagina-17-imprima-quantas-vezes.webp" alt=""> Imprima quantas vezes quiser, inclusive para irmãos</li>
+    </ul>
+    <div class="por">Tudo isso por apenas</div>
+    <div class="val"><small>R$</small> 27</div>
+    <div class="mut" id="parc" style="font-size:16px">à vista no Pix ou no cartão</div>
+    <a class="btn cta" href="#">QUERO COMEÇAR A AVENTURA →</a>
+    <div class="trust"><span><img class="ic" src="../ic/comum-05-cadeado.webp" alt=""> Compra segura</span><span><img class="ic" src="../ic/comum-07-acesso-no-e-mail.webp" alt=""> Acesso imediato no e-mail</span></div>
+  </div>
+</section>
+
+<!-- SEÇÃO 8: GARANTIA -->
+<section class="wrap">
+  <div class="card guar">
+    <div class="seal"><b>7</b><span>DIAS</span></div>
+    <div><h3>Garantia de 7 dias</h3><p style="font-size:16px;margin-top:4px" class="mut">Baixe, imprima e faça as primeiras missões com seu filho. Se, por qualquer motivo, achar que não é para vocês, é só pedir o reembolso em até 7 dias e devolvemos 100% do valor. Sem perguntas.</p></div>
+  </div>
+</section>
+
+<!-- SEÇÃO 9: FAQ -->
+<section class="wrap">
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Como vou receber?</summary><p>Logo após a confirmação do pagamento, você recebe no e-mail o acesso para baixar o PDF.</p></details>
+  <details><summary>Preciso de impressora?</summary><p>O ideal é imprimir, mas pode ser em casa, na papelaria ou só as páginas do dia. Também dá para usar num tablet com caneta.</p></details>
+  <details><summary>Serve para qual idade?</summary><p>De 6 a 10 anos. As missões <img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""> são para os menores e as <img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""><img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""><img class="ic" src="../ic/comum-02-estrela-dos-niveis.webp" alt=""> desafiam os maiores. Cada criança avança no seu ritmo.</p></details>
+  <details><summary>Precisa ter algum jogo ou videogame?</summary><p>Não. A Missão Blocos tem história e personagens próprios, o Theo e a Lia. A criança só precisa de lápis e vontade de aventura.</p></details>
+  <details><summary>Posso imprimir mais de uma vez?</summary><p>Sim, quantas vezes quiser, para uso da sua família.</p></details>
+  <details><summary>Serve para criança que já sabe somar?</summary><p>Sim! Ela pode pular para o Mundo 3 ou 4 e usar os mundos iniciais como revisão.</p></details>
+  <details><summary>Substitui a escola?</summary><p>Não. É um apoio divertido em casa, para reforçar o que se aprende na escola.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu, devolvemos.</p></details>
+  <a class="btn cta" href="#">QUERO A MISSÃO BLOCOS →</a>
+</section>
+
+<footer class="wrap">
+  <img src="img/festa.webp" alt="" style="height:90px;width:auto;margin:0 auto 10px" loading="lazy">
+  <p>Missão Blocos © 2026<span id="razao"></span></p>
+  <p id="links"></p>
+  <p>Este produto não é afiliado, patrocinado nem endossado por nenhuma marca de jogos.</p>
+</footer>
+
+<div class="sticky" id="sticky"><div class="in"><div class="p">Apostila completa<b>R$ 27</b></div><a class="btn cta" href="#">QUERO A MISSÃO →</a></div></div>
+
+<script>
+(function(){
+  function track(ev, data, custom){ try{ if(window.fbq) fbq(custom ? 'trackCustom' : 'track', ev, data||{}); }catch(e){} }
+  var qs = new URLSearchParams(location.search);
+
+  // Links de checkout (leva os parâmetros do anúncio junto)
+  var href = CHECKOUT_URL;
+  try{ var u = new URL(CHECKOUT_URL); qs.forEach(function(v,k){ if(k !== 'mundo') u.searchParams.set(k, v); }); href = u.toString(); }catch(e){}
+  document.querySelectorAll('.cta').forEach(function(a){
+    if (a.getAttribute('href') === '#preco') return;
+    a.href = href;
+    a.addEventListener('click', function(){ track('InitiateCheckout', {value:27, currency:'BRL', content_name:'Missão Blocos Matemática'}); });
+  });
+  track('ViewContent', {value:27, currency:'BRL', content_name:'Missão Blocos Matemática'});
+
+  // Resultado do quiz (?mundo=1..4)
+  var M = {1:['A Floresta da Soma','golem'],2:['A Caverna da Subtração','aranha'],3:['O Castelo da Multiplicação','dragao'],4:['O Vulcão da Divisão','magma']};
+  var w = qs.get('mundo');
+  if (M[w]) {
+    var r = document.getElementById('res');
+    r.className = 'res'; r.hidden = false;
+    r.innerHTML = '<img src="img/'+M[w][1]+'.webp" alt=""><div><span class="tag">SEU RESULTADO DO QUIZ</span><div><b>Comece pelo Mundo '+w+': '+M[w][0]+'</b></div></div>';
+    var card = document.querySelector('.world[data-w="'+w+'"]');
+    if (card) { card.classList.add('pick'); card.insertAdjacentHTML('afterbegin','<span class="pk">COMECE AQUI</span>'); }
+  }
+
+  // Textos configuráveis
+  if (PARCELAS) document.getElementById('parc').textContent = 'à vista no Pix ' + PARCELAS;
+  if (RAZAO) document.getElementById('razao').textContent = ' · ' + RAZAO;
+  var L = [];
+  if (LINK_PRIVACIDADE) L.push('<a href="'+LINK_PRIVACIDADE+'">Política de Privacidade</a>');
+  if (LINK_TERMOS) L.push('<a href="'+LINK_TERMOS+'">Termos de Uso</a>');
+  if (CONTATO) L.push('<a href="mailto:'+CONTATO+'">'+CONTATO+'</a>');
+  var li = document.getElementById('links'); if (L.length) li.innerHTML = L.join(' · '); else li.hidden = true;
+
+  // Barra fixa depois da primeira tela
+  var st = document.getElementById('sticky'), pr = document.getElementById('preco'), inPrice = false;
+  new IntersectionObserver(function(e){ inPrice = e[0].isIntersecting; upd(); }).observe(pr);
+  function upd(){ st.classList.toggle('on', scrollY > innerHeight * 0.9 && !inPrice); }
+  addEventListener('scroll', upd, {passive:true});
+})();
+</script>
+</body>
+</html>

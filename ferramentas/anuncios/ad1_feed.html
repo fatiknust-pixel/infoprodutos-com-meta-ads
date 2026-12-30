@@ -1,0 +1,49 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:var(--H);overflow:hidden;font-family:Fredoka,sans-serif;position:relative;background:#bfe6ff}
+.bg{position:absolute;inset:0;background:url(a/ceu.jpg) center var(--by)/1180px auto no-repeat,linear-gradient(180deg,#9fd8ff 0%,#cdeeff 40%,#8fd16a 62%,#5fae47 100%);filter:blur(2px)}
+.ov{position:absolute;inset:0;background:linear-gradient(180deg,#e6f6ffdd 0%,#e6f6ff88 30%,#ffffff00 50%,#1d4e8925 100%)}
+.title{position:absolute;top:var(--tt);left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.row{display:flex;gap:8px}
+.t{width:var(--ts);height:var(--ts);position:relative;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:calc(var(--ts)*.66);color:#fff;
+   -webkit-text-stroke:5px #3a2a12;paint-order:stroke fill;background:linear-gradient(180deg,#8a5a34 0%,#6f4526 100%);box-shadow:inset 0 -8px 0 #00000035,0 8px 0 #3a2a12,0 12px 18px #0004;border:4px solid #3a2a12;overflow:hidden}
+.t::before{content:'';position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,#6fd34f,#43a637);border-bottom:4px solid #2f7d28}
+.t::after{content:'';position:absolute;left:12%;top:24%;width:14%;height:12%;background:#43a637;border-radius:0 0 4px 4px}
+.t span{position:relative;z-index:1;margin-top:12%}
+.g .t{background:linear-gradient(180deg,#ffd24a,#f2b632);box-shadow:inset 0 -8px 0 #c98d1270,0 8px 0 #7a5208,0 12px 18px #0004;border-color:#7a5208}
+.g .t::before,.g .t::after{display:none}.g .t span{margin-top:0}
+.s .t{background:linear-gradient(180deg,#a9b3bd,#7d8894);border-color:#3b434c;box-shadow:inset 0 -8px 0 #0003,0 8px 0 #3b434c,0 12px 18px #0004}
+.s .t::before,.s .t::after{display:none}.s .t span{margin-top:0}
+.sub{margin-top:10px;font-size:40px;font-weight:700;color:#1d4e89;background:#fff;border-radius:999px;padding:8px 30px;box-shadow:0 6px 0 #1d4e8930}
+.stage{position:absolute;left:0;right:0;top:var(--st);height:var(--sh)}
+.pg{position:absolute;width:var(--pw);border-radius:8px;box-shadow:0 20px 40px #0005;border:3px solid #fff}
+.p1{left:50%;top:0;transform:translateX(-50%) rotate(-2deg);z-index:3}
+.p2{left:50%;top:40px;transform:translateX(-112%) rotate(-12deg);z-index:2;filter:brightness(.97)}
+.p3{left:50%;top:40px;transform:translateX(12%) rotate(10deg);z-index:2;filter:brightness(.97)}
+.hero{position:absolute;bottom:var(--hb);height:var(--hh);z-index:4;filter:drop-shadow(0 16px 14px #0005)}
+.theo{left:6px}.lia{right:6px}
+.badges{position:absolute;left:40px;right:40px;bottom:var(--bb);display:flex;justify-content:center;gap:14px;z-index:5}
+.b{background:#fff;border-radius:16px;padding:12px 20px;font-size:30px;font-weight:600;color:#1f2d3a;box-shadow:0 6px 0 #1d4e8930;display:flex;align-items:center;gap:10px}
+.b img{width:42px;height:42px}
+.cta{position:absolute;left:90px;right:90px;bottom:var(--cb);z-index:5;background:#f2b632;border-bottom:10px solid #c98d12;border-radius:26px;text-align:center;font-size:46px;font-weight:700;color:#3b2a05;padding:22px 10px 16px}
+.logo{position:absolute;top:var(--lt);left:0;right:0;text-align:center;font-family:Silkscreen;font-size:30px;color:#b9772f;letter-spacing:2px;text-shadow:0 3px 0 #fff}
+</style></head>
+<body style="--H:1350px;--by:330px;--lt:28px;--tt:82px;--ts:84px;--st:540px;--sh:520px;--pw:320px;--hb:250px;--hh:470px;--bb:168px;--cb:40px">
+<div class="bg"></div><div class="ov"></div>
+<div class="logo">MISSÃO BLOCOS</div>
+<div class="title">
+  <div class="row s"><div class="t"><span>A</span></div><div class="t"><span>P</span></div><div class="t"><span>R</span></div><div class="t"><span>E</span></div><div class="t"><span>N</span></div><div class="t"><span>D</span></div><div class="t"><span>A</span></div></div>
+  <div class="row g"><div class="t"><span>M</span></div><div class="t"><span>A</span></div><div class="t"><span>T</span></div><div class="t"><span>E</span></div><div class="t"><span>M</span></div><div class="t"><span>Á</span></div><div class="t"><span>T</span></div><div class="t"><span>I</span></div><div class="t"><span>C</span></div><div class="t"><span>A</span></div></div>
+  <div class="row"><div class="t"><span>B</span></div><div class="t"><span>R</span></div><div class="t"><span>I</span></div><div class="t"><span>N</span></div><div class="t"><span>C</span></div><div class="t"><span>A</span></div><div class="t"><span>N</span></div><div class="t"><span>D</span></div><div class="t"><span>O</span></div></div>
+  <div class="sub">com missões, chefões e blocos!</div>
+</div>
+<div class="stage">
+  <img class="pg p2" src="a/pg-07.png"><img class="pg p3" src="a/pg-27.png"><img class="pg p1" src="a/pg-01.png">
+</div>
+<img class="hero theo" src="a/theo-pulo.png"><img class="hero lia" src="a/lia-pulo.png">
+<div class="badges"><div class="b"><img src="/home/user/missao-blocos/site/ic/comum-02-estrela-dos-niveis.webp">6 a 10 anos</div><div class="b"><img src="/home/user/missao-blocos/site/ic/comum-01-item-de-lista-check.webp">200 exercícios</div><div class="b"><img src="/home/user/missao-blocos/site/ic/pagina-17-imprima-quantas-vezes.webp">Para imprimir</div></div>
+<div class="cta">FAÇA O QUIZ GRÁTIS →</div>
+</body></html>
